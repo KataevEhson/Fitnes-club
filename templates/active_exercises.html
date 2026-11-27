@@ -4,6 +4,19 @@
 {% block content %}
 <section class="training-section">
     <div class="section-heading"><h1 class="section-title">Мои упражнения</h1></div>
+    {% if info %}<p class="notice" role="status">{{ info }}</p>{% endif %}
     {% include 'training_cards.html' with active_page=True %}
 </section>
+{% if history is not None %}
+<section class="training-section">
+    <h2 class="section-title">История тренировок</h2>
+    <ul>
+        {% for entry in history %}
+            <li>{{ entry.title }}</li>
+        {% empty %}
+            <li>История пока пуста.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
 {% endblock %}

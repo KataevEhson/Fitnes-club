@@ -4,21 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#121310">
+    <meta name="theme-color" content="#101217">
     <title>{% block title %}GYM / CLUB — Спортзал{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/gym.css' %}?v=20261127-10">
     <link rel="stylesheet" href="{% static 'css/gym-premium.css' %}?v=2">
     <link rel="stylesheet" href="{% static 'css/liquid-glass.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/club.css' %}?v=5">
 </head>
 <body class="liquid-glass {% block body_class %}{% endblock %}">
     <div class="glass-background" aria-hidden="true"><div class="glass-orb glass-orb-one"></div><div class="glass-orb glass-orb-two"></div><div class="glass-orb glass-orb-three"></div></div>
     <a class="skip-link" href="#main">Перейти к содержимому</a>
-    <header class="header">
+    <header class="header" id="top">
         <div class="logo" aria-label="GYM CLUB"><span class="logo-icon">↗</span>GYM<span class="logo-sub">/ CLUB</span></div>
-        <nav aria-label="Основная навигация">
+        <button class="menu-toggle" type="button" aria-controls="club-navigation" aria-expanded="false" hidden>Меню <span aria-hidden="true">☰</span></button>
+        <nav id="club-navigation" aria-label="Основная навигация">
             {% if user.is_authenticated %}
-                <a class="nav-action" href="{% url 'home' %}">Главная</a>
-                <a class="menu-stats" href="{% url 'stats' %}">
+                <a class="nav-action" href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'search' %}aria-current="page"{% endif %}>Главная</a>
+                <a class="menu-stats" href="{% url 'stats' %}" {% if request.resolver_match.url_name == 'stats' %}aria-current="page"{% endif %}>
                     <strong>{{ user.username }}</strong>
                     {% if user.user_statistic %}
                         <span>{{ user.user_statistic.height }} см · {{ user.user_statistic.weight|floatformat:"-1" }} кг</span>
@@ -26,25 +28,28 @@
                         <span>Указать рост и вес</span>
                     {% endif %}
                 </a>
-                {% if is_admin %}<a class="nav-action" href="{% url 'panel' %}">Админ-панель <span>↗</span></a>{% endif %}
-                <a href="{% url 'exercises' %}">Мои упражнения</a>
-                <a class="nav-action" href="{% url 'profile' %}">Профиль <span>↗</span></a>
+                {% if is_admin %}<a class="nav-action" href="{% url 'panel' %}" {% if request.resolver_match.url_name == 'panel' %}aria-current="page"{% endif %}>Админ-панель <span>↗</span></a>{% endif %}
+                <a href="{% url 'exercises' %}" {% if request.resolver_match.url_name == 'exercises' %}aria-current="page"{% endif %}>Мои упражнения</a>
+                <a class="nav-action" href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>Профиль <span>↗</span></a>
                 <form class="logout-form" method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button class="logout-button" type="submit">Выйти</button>
                 </form>
             {% else %}
-                <a href="{% url 'login' %}">Войти</a>
-                <a class="nav-action" href="{% url 'register' %}">Регистрация <span>↗</span></a>
+                <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' or request.path == '/' %}aria-current="page"{% endif %}>Войти</a>
+                <a class="nav-action" href="{% url 'register' %}" {% if request.resolver_match.url_name == 'register' %}aria-current="page"{% endif %}>Регистрация <span>↗</span></a>
             {% endif %}
         </nav>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
         {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
         {% block content %}{% endblock %}
     </main>
-    <footer><div class="logo">GYM<span class="logo-sub">/ CLUB</span></div></footer>
-    <script src="{% static 'js/glass.js' %}" defer></script>
+    <footer class="club-footer">
+        <div class="logo">GYM<span class="logo-sub">/ CLUB</span></div>
+        <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </footer>
+    <script src="{% static 'js/club.js' %}?v=2" defer></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

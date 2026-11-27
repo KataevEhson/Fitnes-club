@@ -12,9 +12,12 @@ urlpatterns = [
     path('register/', register,   name='register'),
     path('confirm/', confirm, name='confirm'),
     path('login/', signin, name='login'),
+
     path('logout/',    signout, name='logout'),
-    path('profile/',    profile, name='profile'),
+    path( 'profile/',    profile, name='profile'),
+    path('profile/history/', show_profile_history, name='exercise_history'),
     path('panel/',  panel, name='panel'),
+
     path('add/',   add, name='add'),
     path( 'edit/<int:pk>/', edit, name='edit'),
     path('delete/<int:pk>/', delete,   name='delete'),

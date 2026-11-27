@@ -32,6 +32,12 @@ class Training(models.Model):
         ]
 
 
+class TrainingHistory(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    training = models.ForeignKey(Training, on_delete=models.CASCADE)
+    title = models.CharField()
+
+
 class ConfirmEmail(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     code = models.CharField(max_length=6)

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Результат тренировки — GYM / CLUB{% endblock %}
+{% block content %}
+{% block result_summary %}
+<section class="training-editor">
+    <h1 class="section-title">Тренировка завершена</h1>
+    <dl class="stats-values">
+        <div><dt>Сожжено</dt><dd>{{ calories }} <small>ккал</small></dd></div>
+        <div><dt>Пробежал</dt><dd>{{ distance }} <small>км</small></dd></div>
+    </dl>
+    <a class="button" href="{% url 'exercises' %}">Мои упражнения</a>
+</section>
+{% endblock %}
+<section class="training-history" aria-labelledby="training-history-title">
+    {% block history_heading %}<h2 id="training-history-title">История тренировок</h2>{% endblock %}
+    <ul class="training-history-list">
+        {% for entry in history %}
+            <li class="training-history-entry">
+                <span class="training-history-check" aria-hidden="true">✓</span>
+                <strong>{{ entry.title }}</strong>
+            </li>
+        {% empty %}
+            <li class="training-history-empty">Завершённых тренировок пока нет.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

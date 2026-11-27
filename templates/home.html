@@ -3,30 +3,18 @@
 {% block body_class %}motion-page home-page{% endblock %}
 {% block content %}
 <div class="home-welcome">
-    <span><span class="welcome-dot"></span> ТВОЙ СПОРТЗАЛ</span>
-    <span>Привет, {{ user.username }} <span class="welcome-wave">✦</span></span>
+    <span>Привет, {{ user.username }}</span>
 </div>
-<section class="hero">
-    <div class="hero-copy">
-        <span class="hero-kicker">ТРЕНИРУЙСЯ С НАМИ</span>
-        <h1>СТАНЬ<br><em>СИЛЬНЕЕ.</em></h1>
-        <p class="hero-short">Выбери упражнение и начни.</p>
+<section class="club-hero" aria-labelledby="club-hero-title">
+    <img class="club-hero-photo" src="{% static 'images/club-hero.jpg' %}" alt="" width="801" height="1200" fetchpriority="high">
+    <div class="club-hero-content">
+        <span class="club-hero-brand">GYM / CLUB</span>
+        <h1 id="club-hero-title">Стань<br><em>сильнее.</em></h1>
+        <p>Выбери упражнение и тренируйся в своём темпе.</p>
         <div class="hero-actions">
-            <a class="button" href="#trainings">Выбрать тренировку <span>↗</span></a>
-            <a class="hero-secondary" href="{% url 'exercises' %}">Мои упражнения <span>→</span></a>
+            <a class="button" href="#trainings">Выбрать тренировку <span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary" href="{% url 'exercises' %}">Мои упражнения <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-mini"><span class="mini-line"></span><span>СПОРТ</span><i>✦</i><span>ДВИЖЕНИЕ</span><i>✦</i><span>ТЫ</span></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-        <div class="art-grid"></div>
-        <span class="home-art-label">GYM / TRAINING CLUB</span>
-        <div class="home-orbit"></div>
-        <div class="weight">
-            <div class="weight-ring"><div class="weight-center">20<span>KG</span></div></div>
-            <span class="weight-name">GYM / CLUB</span>
-        </div>
-        <div class="home-art-chip"><span class="chip-spark">↗</span><div><small>КАЖДЫЙ ШАГ</small><b>Делает сильнее</b></div></div>
-        <div class="home-art-footer"><span>ТРЕНИРУЙСЯ В СВОЁМ ТЕМПЕ</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div>
     </div>
 </section>
 <section class="home-dashboard" aria-label="Твой обзор">
@@ -53,9 +41,16 @@
 </section>
 <section class="people-section" aria-labelledby="people-heading">
     <div class="section-heading">
-        <div><span class="tag">ЛЮДИ</span><h2 class="section-title" id="people-heading">ЗНАКОМЫЕ<br><span>ЛИЦА.</span></h2></div>
+        <h2 class="section-title" id="people-heading">Знакомые лица</h2>
+        <div class="gallery-controls" hidden>
+            <button type="button" data-gallery-step="-1" aria-label="Предыдущие участники" aria-controls="people-gallery">←</button>
+            <button type="button" data-gallery-step="1" aria-label="Следующие участники" aria-controls="people-gallery">→</button>
+        </div>
     </div>
-    <div class="people-window">
+    <div class="people-toolbar">
+        <p>Люди, которые вдохновляют двигаться вперёд</p>
+    </div>
+    <div class="people-window" id="people-gallery" tabindex="0" role="region" aria-label="Участники клуба">
         <div class="people-track" id="people-track">
             <div class="people-group">{% include 'community_people.html' %}</div>
             <div class="people-group people-copy" aria-hidden="true" inert>{% include 'community_people.html' %}</div>
@@ -63,7 +58,7 @@
     </div>
 </section>
 <section id="trainings" class="training-section">
-    <div class="section-heading"><div><span class="tag">ВЫБЕРИ УПРАЖНЕНИЕ</span><h2 class="section-title">ТРЕНИРОВКИ</h2></div><a class="catalog-shortcut" href="{% url 'exercises' %}">Мои упражнения <span>↗</span></a></div>
+    <div class="section-heading"><div><h2 class="section-title">Тренировки</h2></div><a class="catalog-shortcut" href="{% url 'exercises' %}">Мои упражнения <span>↗</span></a></div>
     <form class="training-search" method="get" action="{% url 'search' %}#trainings">
         <label class="search-name">Поиск<input type="search" name="search" placeholder="Название или описание" value="{{ request.GET.search }}"></label>
         <label>Категория<select name="category"><option value="">Все категории</option>

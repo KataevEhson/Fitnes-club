@@ -8,5 +8,6 @@
     <div class="profile-info"><span class="tag">МОЙ ПРОФИЛЬ</span><h1>Привет, {{ user.username }}<span class="accent">.</span></h1><div class="profile-details"><span>{{ user.email }}</span>{% if user.phone %}<span>{{ user.phone }}</span>{% endif %}</div></div>
     <span class="member-badge">{% if is_admin %}АДМИН ↗{% else %}УЧАСТНИК ↗{% endif %}</span>
 </section>
+<a class="button" href="{% url 'exercise_history' %}">История упражнений</a>
 <section class="training-section"><div class="section-heading"><div><span class="tag">ТРЕНИРОВКИ</span><h2 class="section-title">ВЫБЕРИ<br><span>УПРАЖНЕНИЕ.</span></h2></div></div>{% include 'training_cards.html' %}</section>
 {% endblock %}

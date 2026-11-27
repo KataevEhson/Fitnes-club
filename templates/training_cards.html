@@ -9,10 +9,10 @@
             {% endif %}
         </div>
         <div class="card-body">
-            <span class="tag">{{ training.category.name }}</span>
+            {% if training.category %}<span class="tag">{{ training.category.name }}</span>{% endif %}
             <h3>{{ training.title }}</h3>
             <p>{{ training.description }}</p>
-            <div class="card-bottom"><strong>{{ training.price }} <small>сомони</small></strong><span class="card-label">Тренировка ↗</span></div>
+            <div class="card-bottom"><strong>{{ training.price }} <small>сомони</small></strong></div>
             <div class="exercise-action">
                 {% if active_page %}
                     <form method="post" action="{% url 'finish' training.pk %}">

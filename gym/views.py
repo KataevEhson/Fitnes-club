@@ -1,4 +1,5 @@
 from random import randint
+from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import Group
@@ -25,6 +26,7 @@ def register(request):
             is_active=False
         )
 
+
         code = str(randint(100000, 999999))
         ConfirmEmail.objects.create(user=user, code=code)
         send_mail(
@@ -37,6 +39,10 @@ def register(request):
         return redirect('confirm')
 
     return render(request, 'registration.html')
+
+
+
+
 
 
 def confirm(request):
@@ -111,8 +117,6 @@ def search(request):
 
 
 
-
-
     categories = Category.objects.all()
     is_admin = request.user.groups.filter(name='admin')
 
@@ -123,7 +127,7 @@ def search(request):
 def stats(request):
     statistic = user_statistic.objects.filter(user=request.user).first()
 
-    if request.method == 'POST' and not statistic:
+    if request.method == 'POST':
         user_statistic.objects.create(
             user=request.user,
             height=request.POST.get('height'),
@@ -133,6 +137,10 @@ def stats(request):
         return redirect('stats')
 
     return render(request, 'statistics.html', {'statistic': statistic})
+
+
+
+
 
 
 @login_required
@@ -188,6 +196,7 @@ def edit(request, pk):
 
         training.save()
 
+
         return redirect('panel')
     categories = Category.objects.all()
 
@@ -221,10 +230,12 @@ def signout(request):
 
 @login_required
 def exercises(request):
-    trainings = Training.objects.filter(users=request.user).select_related('category')
+    trainings = Training.objects.filter(users=request.user)
     is_admin = request.user.groups.filter(name='admin')
 
     return render(request, 'active_exercises.html', {'trainings': trainings, 'is_admin': is_admin})
+
+
 
 
 @login_required
@@ -236,13 +247,31 @@ def start(request, pk):
     return redirect('exercises')
 
 
+
 @login_required
 def finish(request, pk):
     if request.method == 'POST':
         training = Training.objects.get(id=pk)
 
         training.users.remove(request.user)
+        return training_history(request)
 
     return redirect('exercises')
+
+
+def training_history(request):
+    history = TrainingHistory.objects.filter(user = request.user)
+    call = randint(100, 500)
+    kilometrs = randint(1, 5)
+
+
+    return render(request, 'training_result.html', {'history': history, 'calories': call, 'distance': kilometrs})
+
+
+@login_required
+def show_profile_history(request):
+    history = TrainingHistory.objects.filter(user=request.user)
+    return render(request, 'exercise_history.html', {'history': history})
+
 
 
