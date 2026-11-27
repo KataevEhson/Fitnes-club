@@ -1,0 +1,32 @@
+<div class="grid">
+    {% for training in trainings %}
+    <article class="card">
+        <div class="card-image">
+            {% if training.image %}
+                <img src="{{ training.image.url }}" alt="{{ training.title }}" loading="lazy">
+            {% else %}
+                <div class="placeholder"><span>СПОРТ.</span><span>СИЛА.</span><span>ТЫ.</span></div>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <span class="tag">{{ training.category.name }}</span>
+            <h3>{{ training.title }}</h3>
+            <p>{{ training.description }}</p>
+            <div class="card-bottom"><strong>{{ training.price }} <small>сомони</small></strong><span class="card-label">Тренировка ↗</span></div>
+            <div class="exercise-action">
+                {% if active_page %}
+                    <form method="post" action="{% url 'finish' training.pk %}">
+                        {% csrf_token %}<button class="button button-outline" type="submit">Закончить</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'start' training.pk %}">
+                        {% csrf_token %}<button class="button" type="submit">Начать упражнение <span>↗</span></button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+    {% empty %}
+    <div class="empty-state"><span class="empty-icon">↗</span>{% if active_page %}<h3>Активных упражнений пока нет</h3><a class="button" href="{% url 'home' %}#trainings">Выбрать тренировку</a>{% else %}{% if request.GET %}<h3>Ничего не найдено</h3>{% else %}<h3>Тренировок пока нет</h3>{% endif %}{% endif %}</div>
+    {% endfor %}
+</div>

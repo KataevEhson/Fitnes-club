@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Мои упражнения — GYM / CLUB{% endblock %}
+{% block body_class %}motion-page{% endblock %}
+{% block content %}
+<section class="training-section">
+    <div class="section-heading"><h1 class="section-title">Мои упражнения</h1></div>
+    {% include 'training_cards.html' with active_page=True %}
+</section>
+{% endblock %}

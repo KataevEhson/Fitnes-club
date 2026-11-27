@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}motion-page home-page{% endblock %}
+{% block content %}
+<div class="home-welcome">
+    <span><span class="welcome-dot"></span> ТВОЙ СПОРТЗАЛ</span>
+    <span>Привет, {{ user.username }} <span class="welcome-wave">✦</span></span>
+</div>
+<section class="hero">
+    <div class="hero-copy">
+        <span class="hero-kicker">ТРЕНИРУЙСЯ С НАМИ</span>
+        <h1>СТАНЬ<br><em>СИЛЬНЕЕ.</em></h1>
+        <p class="hero-short">Выбери упражнение и начни.</p>
+        <div class="hero-actions">
+            <a class="button" href="#trainings">Выбрать тренировку <span>↗</span></a>
+            <a class="hero-secondary" href="{% url 'exercises' %}">Мои упражнения <span>→</span></a>
+        </div>
+        <div class="hero-mini"><span class="mini-line"></span><span>СПОРТ</span><i>✦</i><span>ДВИЖЕНИЕ</span><i>✦</i><span>ТЫ</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <span class="home-art-label">GYM / TRAINING CLUB</span>
+        <div class="home-orbit"></div>
+        <div class="weight">
+            <div class="weight-ring"><div class="weight-center">20<span>KG</span></div></div>
+            <span class="weight-name">GYM / CLUB</span>
+        </div>
+        <div class="home-art-chip"><span class="chip-spark">↗</span><div><small>КАЖДЫЙ ШАГ</small><b>Делает сильнее</b></div></div>
+        <div class="home-art-footer"><span>ТРЕНИРУЙСЯ В СВОЁМ ТЕМПЕ</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+</section>
+<section class="home-dashboard" aria-label="Твой обзор">
+    <a class="overview-card" href="{% url 'exercises' %}">
+        <div class="overview-top"><span>МОИ УПРАЖНЕНИЯ</span><span class="overview-icon">↗</span></div>
+        <strong>{{ user.training_set.count }}<small>активных упражнений</small></strong>
+        <span class="overview-link">Продолжить тренировку <span>→</span></span>
+    </a>
+    <a class="overview-card overview-personal" href="{% url 'stats' %}">
+        <div class="overview-top"><span>РОСТ И ВЕС</span><span class="overview-icon">◎</span></div>
+        {% if user.user_statistic %}
+            <strong>{{ user.user_statistic.height }}<small>см · {{ user.user_statistic.weight|floatformat:"-1" }} кг</small></strong>
+            <span class="overview-link">Мои данные <span>→</span></span>
+        {% else %}
+            <strong class="overview-prompt">Твои данные</strong>
+            <span class="overview-link">Указать рост и вес <span>→</span></span>
+        {% endif %}
+    </a>
+    <a class="overview-card" href="#trainings">
+        <div class="overview-top"><span>ВСЕ ТРЕНИРОВКИ</span><span class="overview-icon">✳</span></div>
+        <strong>{{ trainings|length }}<small>доступных тренировок</small></strong>
+        <span class="overview-link">Выбрать тренировку <span>→</span></span>
+    </a>
+</section>
+<section class="people-section" aria-labelledby="people-heading">
+    <div class="section-heading">
+        <div><span class="tag">ЛЮДИ</span><h2 class="section-title" id="people-heading">ЗНАКОМЫЕ<br><span>ЛИЦА.</span></h2></div>
+    </div>
+    <div class="people-window">
+        <div class="people-track" id="people-track">
+            <div class="people-group">{% include 'community_people.html' %}</div>
+            <div class="people-group people-copy" aria-hidden="true" inert>{% include 'community_people.html' %}</div>
+        </div>
+    </div>
+</section>
+<section id="trainings" class="training-section">
+    <div class="section-heading"><div><span class="tag">ВЫБЕРИ УПРАЖНЕНИЕ</span><h2 class="section-title">ТРЕНИРОВКИ</h2></div><a class="catalog-shortcut" href="{% url 'exercises' %}">Мои упражнения <span>↗</span></a></div>
+    <form class="training-search" method="get" action="{% url 'search' %}#trainings">
+        <label class="search-name">Поиск<input type="search" name="search" placeholder="Название или описание" value="{{ request.GET.search }}"></label>
+        <label>Категория<select name="category"><option value="">Все категории</option>
+            {% for category in categories %}<option value="{{ category.name }}" {% if request.GET.category == category.name %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
+        </select></label>
+        <label>Цена от<input type="number" name="min_price" min="0" max="2147483647" step="1" placeholder="0" value="{{ request.GET.min_price }}"></label>
+        <label>Цена до<input type="number" name="max_price" min="0" max="2147483647" step="1" placeholder="Любая" value="{{ request.GET.max_price }}"></label>
+        <button class="button" type="submit">Найти</button>
+        <a class="search-reset" href="{% url 'home' %}#trainings">Сбросить</a>
+    </form>
+    {% if request.GET %}<p class="search-summary" role="status">Найдено тренировок: {{ trainings|length }}</p>{% endif %}
+    {% include 'training_cards.html' %}
+</section>
+{% endblock %}
+
+

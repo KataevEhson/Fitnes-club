@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block body_class %}motion-page{% endblock %}
+{% block content %}
+<section class="training-section">
+    <div class="section-heading">
+        <h1 class="section-title">Админ-панель</h1>
+        <a class="button" href="{% url 'add' %}">Добавить тренировку <span>+</span></a>
+    </div>
+    <div class="panel-list">
+    {% for training in trainings %}
+        <article class="panel-row">
+            <div><span class="tag">{{ training.category.name }}</span><h2>{{ training.title }}</h2><p>{{ training.price }} сомони</p></div>
+            <div class="panel-actions">
+                <a class="button button-outline" href="{% url 'edit' training.pk %}">Изменить</a>
+                <a class="button button-danger" href="{% url 'delete' training.pk %}">Удалить</a>
+            </div>
+        </article>
+    {% empty %}<p class="notice">Тренировок пока нет.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

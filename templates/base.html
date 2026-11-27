@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121310">
+    <title>{% block title %}GYM / CLUB — Спортзал{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/gym.css' %}?v=20261127-10">
+    <link rel="stylesheet" href="{% static 'css/gym-premium.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/liquid-glass.css' %}?v=5">
+</head>
+<body class="liquid-glass {% block body_class %}{% endblock %}">
+    <div class="glass-background" aria-hidden="true"><div class="glass-orb glass-orb-one"></div><div class="glass-orb glass-orb-two"></div><div class="glass-orb glass-orb-three"></div></div>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="header">
+        <div class="logo" aria-label="GYM CLUB"><span class="logo-icon">↗</span>GYM<span class="logo-sub">/ CLUB</span></div>
+        <nav aria-label="Основная навигация">
+            {% if user.is_authenticated %}
+                <a class="nav-action" href="{% url 'home' %}">Главная</a>
+                <a class="menu-stats" href="{% url 'stats' %}">
+                    <strong>{{ user.username }}</strong>
+                    {% if user.user_statistic %}
+                        <span>{{ user.user_statistic.height }} см · {{ user.user_statistic.weight|floatformat:"-1" }} кг</span>
+                    {% else %}
+                        <span>Указать рост и вес</span>
+                    {% endif %}
+                </a>
+                {% if is_admin %}<a class="nav-action" href="{% url 'panel' %}">Админ-панель <span>↗</span></a>{% endif %}
+                <a href="{% url 'exercises' %}">Мои упражнения</a>
+                <a class="nav-action" href="{% url 'profile' %}">Профиль <span>↗</span></a>
+                <form class="logout-form" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="logout-button" type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a class="nav-action" href="{% url 'register' %}">Регистрация <span>↗</span></a>
+            {% endif %}
+        </nav>
+    </header>
+    <main id="main">
+        {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer><div class="logo">GYM<span class="logo-sub">/ CLUB</span></div></footer>
+    <script src="{% static 'js/glass.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-aside"><span class="tag">ТВОЙ СПОРТЗАЛ</span><h1><em>Начни здесь.</em></h1><div class="fitness-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="orbit-dot"></div><div class="art-glow"></div>
+    <svg class="dumbbell" viewBox="0 0 320 220" fill="none">
+        <defs><linearGradient id="metal" x1="70" y1="20" x2="250" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#b3d7ff"/><stop offset=".45" stop-color="#6776e8"/><stop offset="1" stop-color="#34356f"/></linearGradient></defs>
+        <g transform="rotate(-25 160 110)" stroke="#c3d6ff" stroke-width="2">
+            <rect x="90" y="94" width="140" height="32" rx="10" fill="url(#metal)"/>
+            <rect x="61" y="51" width="40" height="118" rx="12" fill="url(#metal)"/>
+            <rect x="37" y="70" width="26" height="80" rx="10" fill="url(#metal)"/>
+            <rect x="219" y="51" width="40" height="118" rx="12" fill="url(#metal)"/>
+            <rect x="257" y="70" width="26" height="80" rx="10" fill="url(#metal)"/>
+            <path d="M130 97v26m12-26v26m12-26v26m12-26v26m12-26v26m12-26v26" opacity=".35"/>
+        </g>
+    </svg>
+    <span class="floating-chip chip-one"><i></i> Тренировки</span>
+    <span class="floating-chip chip-two">✦ Спортзал</span>
+</div></div><section class="form-card"><span class="tag">GYM / CLUB</span><h2>Создай свой аккаунт</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}<label>Имя пользователя<input name="username" type="text" required></label><label>Почта<input name="email" type="email" required></label><label>Номер телефона<input name="phone" type="tel" required></label><label>Фото профиля<input name="photo" type="file" accept="image/*"></label><label>Пароль<input name="password" type="password" required></label><button class="button" type="submit">Зарегистрироваться</button></form><p class="form-foot">Уже есть аккаунт? <a href="{% url 'login' %}">Войти ↗</a></p></section></section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/auth.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Мой профиль — GYM / CLUB{% endblock %}
+{% block body_class %}motion-page profile-page{% endblock %}
+{% block content %}
+<section class="profile-header">
+    <div class="avatar">{% if user.photo %}<img src="{{ user.photo.url }}" alt="Фото профиля">{% else %}<img src="{% static 'images/gym-profile.png' %}" alt="Аватар профиля">{% endif %}</div>
+    <div class="profile-info"><span class="tag">МОЙ ПРОФИЛЬ</span><h1>Привет, {{ user.username }}<span class="accent">.</span></h1><div class="profile-details"><span>{{ user.email }}</span>{% if user.phone %}<span>{{ user.phone }}</span>{% endif %}</div></div>
+    <span class="member-badge">{% if is_admin %}АДМИН ↗{% else %}УЧАСТНИК ↗{% endif %}</span>
+</section>
+<section class="training-section"><div class="section-heading"><div><span class="tag">ТРЕНИРОВКИ</span><h2 class="section-title">ВЫБЕРИ<br><span>УПРАЖНЕНИЕ.</span></h2></div></div>{% include 'training_cards.html' %}</section>
+{% endblock %}

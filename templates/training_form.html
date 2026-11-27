@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="training-editor">
+    <a class="back-link" href="{% url 'panel' %}">← Админ-панель</a>
+    <h1 class="section-title">{% if training %}Изменить тренировку{% else %}Новая тренировка{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Название<input name="title" maxlength="100" value="{% if request.method == 'POST' %}{{ request.POST.title }}{% elif training %}{{ training.title }}{% endif %}" required></label>
+        <label>Описание<textarea name="description" rows="5" required>{% if request.method == 'POST' %}{{ request.POST.description }}{% elif training %}{{ training.description }}{% endif %}</textarea></label>
+        <label>Цена, сомони<input type="number" name="price" min="0" max="2147483647" step="1" value="{% if request.method == 'POST' %}{{ request.POST.price }}{% elif training %}{{ training.price }}{% endif %}" required></label>
+        <label>Категория<select name="category" required>
+            <option value="">Выбери категорию</option>
+            {% for category in categories %}<option value="{{ category.pk }}" {% if category.pk == training.category_id or request.POST.category == category.pk|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
+        </select></label>
+        <label>Фото<input type="file" name="image" accept="image/*" {% if not training.image %}required{% endif %}></label>
+        {% if training.image %}<img class="editor-preview" src="{{ training.image.url }}" alt="Текущее фото тренировки">{% endif %}
+        {% if not categories %}<p class="notice">Сначала добавь категорию в Django-админке.</p>{% endif %}
+        <button class="button" type="submit" {% if not categories %}disabled{% endif %}>Сохранить</button>
+    </form>
+</section>
+{% endblock %}
