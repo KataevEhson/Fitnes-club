@@ -29,6 +29,10 @@ if NETRUN:
     DEBUG = False
     ALLOWED_HOSTS = ['.netrun.io', 'localhost', '127.0.0.1']
     CSRF_TRUSTED_ORIGINS = ['https://*.netrun.io']
+    render_hostname = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+    if render_hostname:
+        ALLOWED_HOSTS.append(render_hostname)
+        CSRF_TRUSTED_ORIGINS.append(f'https://{render_hostname}')
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
