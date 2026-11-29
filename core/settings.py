@@ -60,6 +60,7 @@ MIDDLEWARE = [
 
 if NETRUN:
     MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+    WHITENOISE_USE_FINDERS = True
 
 ROOT_URLCONF = 'core.urls'
 
@@ -144,7 +145,7 @@ EMAIL_USE_SSL = False
 
 
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS=[BASE_DIR/ 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
