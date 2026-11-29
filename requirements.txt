@@ -1,4 +1,4 @@
-Django>=6.1,<6.2
+Django>=5.2,<5.3
 python-dotenv>=1.2,<2
 Pillow>=12,<14
 psycopg[binary]>=3.3,<4

@@ -1,4 +1,6 @@
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from django.core.management.utils import get_random_secret_key
 import os
 from dotenv import load_dotenv
 load_dotenv()
@@ -7,10 +9,23 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-NETRUN = os.getenv('DJANGO_NETRUN') == '1'
+NETRUN = os.getenv('DJANGO_NETRUN') == '1' or ('PORT' in os.environ and not os.getenv('DB_USER'))
 
 if NETRUN:
-    SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+    DATA_DIR = Path(os.getenv('DJANGO_DATA_DIR', '/data'))
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+    if not SECRET_KEY:
+        secret_file = DATA_DIR / '.django-secret-key'
+        if not secret_file.exists():
+            with NamedTemporaryFile(mode='w', dir=DATA_DIR) as temporary_key:
+                temporary_key.write(get_random_secret_key())
+                temporary_key.flush()
+                try:
+                    os.link(temporary_key.name, secret_file)
+                except FileExistsError:
+                    pass
+        SECRET_KEY = secret_file.read_text()
     DEBUG = False
     ALLOWED_HOSTS = ['.netrun.io', 'localhost', '127.0.0.1']
     CSRF_TRUSTED_ORIGINS = ['https://*.netrun.io']
@@ -80,7 +95,6 @@ DATABASES = {
 
 
 if NETRUN:
-    DATA_DIR = Path(os.getenv('DJANGO_DATA_DIR', '/data'))
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
