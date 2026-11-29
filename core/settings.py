@@ -7,14 +7,20 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-SECRET_KEY = 'django-insecure-c7+4qum1mr48*r1i#=!y4!3szd_q^u-5e3vnhhgk$c_b!5vpwt'
+NETRUN = os.getenv('DJANGO_NETRUN') == '1'
 
-
-
-
-DEBUG = True
-
-ALLOWED_HOSTS = ['*']
+if NETRUN:
+    SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+    DEBUG = False
+    ALLOWED_HOSTS = ['.netrun.io', 'localhost', '127.0.0.1']
+    CSRF_TRUSTED_ORIGINS = ['https://*.netrun.io']
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+else:
+    SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-local-development-only')
+    DEBUG = True
+    ALLOWED_HOSTS = ['*']
 
 
 INSTALLED_APPS = [
@@ -36,6 +42,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+if NETRUN:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 ROOT_URLCONF = 'core.urls'
 
@@ -68,6 +77,16 @@ DATABASES = {
         'USER': os.getenv('DB_USER')
     }
 }
+
+
+if NETRUN:
+    DATA_DIR = Path(os.getenv('DJANGO_DATA_DIR', '/data'))
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': DATA_DIR / 'db.sqlite3',
+        }
+    }
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -113,10 +132,11 @@ EMAIL_USE_SSL = False
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS=[BASE_DIR/ 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = '/media/'
 
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = (DATA_DIR if NETRUN else BASE_DIR) / 'media'
 
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
